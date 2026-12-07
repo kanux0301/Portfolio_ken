@@ -122,11 +122,6 @@ export default function Home() {
     <div className={styles.app}>
       <div className={styles.chrome}>
         <div className={styles.chromeRow}>
-          <div className={styles.dots}>
-            <span className={styles.dot} style={{ background: '#FF5F56' }} />
-            <span className={styles.dot} style={{ background: '#FFBD2E' }} />
-            <span className={styles.dot} style={{ background: '#27C93F' }} />
-          </div>
           <div className={styles.path}>
             <span className={styles.pathSeg}>~</span>
             <span className={styles.pathSep}>/</span>
