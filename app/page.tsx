@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import styles from './page.module.css';
+import { GraduationCap } from 'lucide-react';
 import Terminal from './components/Terminal';
 import {
   stack,
@@ -11,11 +12,13 @@ import {
   processes,
   adrs,
   shortHash,
+  education,
+  availability,
 } from './data';
 
 export default function Home() {
-  const [counters, setCounters] = useState({ services: 0, years: 0, industries: 0 });
-  const [uptime, setUptime] = useState('9y 0mo 0d');
+  const [counters, setCounters] = useState({ services: 0, years: 0, industries: 0, screens: 0 });
+  const [uptime, setUptime] = useState('11y 0mo 0d');
   const [activeSection, setActiveSection] = useState('home');
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
 
@@ -61,7 +64,7 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    const ids = ['home', 'stack', 'about', 'skills', 'services', 'log', 'decisions', 'hobbies', 'contact'];
+    const ids = ['home', 'stack', 'about', 'skills', 'services', 'log', 'decisions', 'education', 'hobbies', 'contact'];
     const els = ids
       .map((id) => document.getElementById(id))
       .filter((e): e is HTMLElement => e !== null);
@@ -79,7 +82,7 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    const target = { services: 15, years: 9, industries: 4 };
+    const target = { services: 9, years: 10, industries: 5, screens: 35 };
     const duration = 1200;
     const start = performance.now();
     let raf = 0;
@@ -90,6 +93,7 @@ export default function Home() {
         services: Math.round(target.services * e),
         years: Math.round(target.years * e),
         industries: Math.round(target.industries * e),
+        screens: Math.round(target.screens * e),
       });
       if (t < 1) raf = requestAnimationFrame(step);
     };
@@ -157,6 +161,7 @@ export default function Home() {
               ['services', 'services/'],
               ['log', 'git log'],
               ['decisions', 'decisions/'],
+              ['education', 'credentials/'],
               ['hobbies', 'ps aux'],
               ['contact', 'contact.http'],
             ] as const
@@ -179,42 +184,59 @@ export default function Home() {
 
         <div className={styles.tagline}>
           <span className={styles.kw}>class</span> KennethAjero <span className={styles.kw}>:</span>{' '}
-          <span className={styles.type}>ISoftwareEngineer</span>,{' '}
-          <span className={styles.type}>IProblemSolver</span>
+          <span className={styles.type}>IBackendEngineer</span>,{' '}
+          <span className={styles.type}>IFullStackDeveloper</span>
         </div>
 
         <Terminal uptime={uptime} toggleTheme={toggleTheme} />
 
         <div className={styles.metrics}>
           <div className={styles.metric}>
-            <div className={styles.metricLabel}>services_shipped</div>
-            <div className={styles.metricValue}>{counters.services}+</div>
-          </div>
-          <div className={styles.metric}>
             <div className={styles.metricLabel}>years_in_prod</div>
             <div className={styles.metricValue}>{counters.years}+</div>
+          </div>
+          <div className={styles.metric}>
+            <div className={styles.metricLabel}>services_shipped</div>
+            <div className={styles.metricValue}>{counters.services}</div>
           </div>
           <div className={styles.metric}>
             <div className={styles.metricLabel}>industries</div>
             <div className={styles.metricValue}>{counters.industries}</div>
           </div>
           <div className={styles.metric}>
-            <div className={styles.metricLabel}>incidents</div>
-            <div className={styles.metricValue}>0</div>
+            <div className={styles.metricLabel}>screens_built</div>
+            <div className={styles.metricValue}>{counters.screens}+</div>
           </div>
         </div>
 
-        <div className={styles.statusRow}>
-          <span className={styles.statusDot} />
-          <span className={styles.statusLabel}>accepting_new_opportunities</span>
-          <span className={styles.statusEq}>=</span>
-          <span className={styles.statusTrue}>true</span>
+        <div className={styles.availabilityRow}>
+          <div className={styles.availItem}>
+            <span className={styles.statusDot} />
+            <span className={styles.availLabel}>status</span>
+            <span className={styles.availEq}>=</span>
+            <span className={styles.statusTrue}>&quot;{availability.status}&quot;</span>
+          </div>
+          <div className={styles.availItem}>
+            <span className={styles.availLabel}>mode</span>
+            <span className={styles.availEq}>=</span>
+            <span className={styles.statusTrue}>&quot;{availability.preference}&quot;</span>
+          </div>
+          <div className={styles.availItem}>
+            <span className={styles.availLabel}>tz</span>
+            <span className={styles.availEq}>=</span>
+            <span className={styles.availVal}>&quot;{availability.timezone}&quot;</span>
+          </div>
+          <div className={styles.availItem}>
+            <span className={styles.availLabel}>overlap</span>
+            <span className={styles.availEq}>=</span>
+            <span className={styles.availVal}>&quot;{availability.overlap}&quot;</span>
+          </div>
         </div>
       </section>
 
       <section id="stack" className={`${styles.section} ${styles.reveal}`}>
         <header className={styles.sectionHeader}>
-          <span className={styles.sectionNo}>§1</span>
+          <span className={styles.sectionNo}>01</span>
           <h2 className={styles.sectionTitle}>package.json</h2>
           <span className={styles.sectionMeta}>// software bill of materials</span>
         </header>
@@ -222,8 +244,8 @@ export default function Home() {
           <code>
 {'{\n'}
 {'  '}<span className={styles.jsonKey}>&quot;name&quot;</span>: <span className={styles.jsonStr}>&quot;kenneth-ajero&quot;</span>,{'\n'}
-{'  '}<span className={styles.jsonKey}>&quot;version&quot;</span>: <span className={styles.jsonStr}>&quot;9.2.0&quot;</span>,{'\n'}
-{'  '}<span className={styles.jsonKey}>&quot;description&quot;</span>: <span className={styles.jsonStr}>&quot;enterprise .net engineer&quot;</span>,{'\n'}
+{'  '}<span className={styles.jsonKey}>&quot;version&quot;</span>: <span className={styles.jsonStr}>&quot;11.1.0&quot;</span>,{'\n'}
+{'  '}<span className={styles.jsonKey}>&quot;description&quot;</span>: <span className={styles.jsonStr}>&quot;backend engineer · full-stack developer&quot;</span>,{'\n'}
 {'  '}<span className={styles.jsonKey}>&quot;license&quot;</span>: <span className={styles.jsonStr}>&quot;Open-To-Work&quot;</span>,{'\n'}
 {'  '}<span className={styles.jsonKey}>&quot;dependencies&quot;</span>: {'{\n'}
 {stack.map(([k, v], i) => (
@@ -241,7 +263,7 @@ export default function Home() {
 
       <section id="about" className={`${styles.section} ${styles.reveal}`}>
         <header className={styles.sectionHeader}>
-          <span className={styles.sectionNo}>§2</span>
+          <span className={styles.sectionNo}>02</span>
           <h2 className={styles.sectionTitle}>README.md</h2>
           <span className={styles.sectionMeta}>// who i am</span>
         </header>
@@ -251,26 +273,32 @@ export default function Home() {
           </div>
           <div className={styles.mdBody}>
             <div className={styles.gutter}>
-              {Array.from({ length: 10 }).map((_, i) => (
+              {Array.from({ length: 14 }).map((_, i) => (
                 <div key={i}>{i + 1}</div>
               ))}
             </div>
             <div className={styles.mdContent}>
               <h3 className={styles.mdH1}># Kenneth Ajero</h3>
               <p className={styles.mdP}>
-                A .NET-focused engineer who has built systems across <em>banking</em>,{' '}
-                <em>data analytics</em>, <em>automotive tech</em>, and <em>IoT</em>. I specialize in
-                cloud-native architecture, microservices, and scalable enterprise platforms.
+                Backend-focused software engineer with 10+ years building business-critical systems
+                in C# / .NET for <em>banking</em>, <em>financial data</em>,{' '}
+                <em>healthcare staffing</em>, <em>automotive</em>, and <em>industrial IoT</em>.
               </p>
               <p className={styles.mdP}>
-                I love solving problems, modernizing applications, and creating solutions that deliver
-                meaningful impact. <strong>Always learning. Always building.</strong>
+                I design APIs and microservices, run them on Microsoft Azure and Kubernetes, and
+                build the web front ends that go with them in Next.js, React, and TypeScript.
+              </p>
+              <p className={styles.mdP}>
+                Most recently: built a 35-screen nursing agency portal end to end — from Clean
+                Architecture backend to Tailwind-styled React frontend.{' '}
+                <strong>Always learning. Always building.</strong>
               </p>
               <h3 className={styles.mdH2}>## at a glance</h3>
               <ul className={styles.mdUl}>
-                <li>9+ years in production</li>
-                <li>4 industries shipped — banking · data analytics · automotive · IoT</li>
-                <li>Based in Makati, Philippines (UTC+8)</li>
+                <li>10+ years in production</li>
+                <li>5 industries — banking · financial data · healthcare · automotive · IoT</li>
+                <li>Remote-first · Based in Makati, Philippines (UTC+8)</li>
+                <li>AEST / SGT hours · 4–5h CET overlap</li>
               </ul>
             </div>
           </div>
@@ -279,12 +307,12 @@ export default function Home() {
 
       <section id="skills" className={`${styles.section} ${styles.reveal}`}>
         <header className={styles.sectionHeader}>
-          <span className={styles.sectionNo}>§3</span>
+          <span className={styles.sectionNo}>03</span>
           <h2 className={styles.sectionTitle}>skills.lock</h2>
           <span className={styles.sectionMeta}>// resolved dependencies</span>
         </header>
         <div className={styles.tree}>
-          <div className={styles.treeRoot}>kenneth-ajero@9.2.0</div>
+          <div className={styles.treeRoot}>kenneth-ajero@11.1.0</div>
           {skills.map((s, i) => {
             const last = i === skills.length - 1;
             const statusClass = styles[`st_${s.status.toLowerCase()}` as keyof typeof styles];
@@ -303,7 +331,7 @@ export default function Home() {
 
       <section id="services" className={`${styles.section} ${styles.reveal}`}>
         <header className={styles.sectionHeader}>
-          <span className={styles.sectionNo}>§4</span>
+          <span className={styles.sectionNo}>04</span>
           <h2 className={styles.sectionTitle}>services/</h2>
           <span className={styles.sectionMeta}>// {services.length} services · all healthy</span>
         </header>
@@ -348,7 +376,7 @@ export default function Home() {
 
       <section id="log" className={`${styles.section} ${styles.reveal}`}>
         <header className={styles.sectionHeader}>
-          <span className={styles.sectionNo}>§5</span>
+          <span className={styles.sectionNo}>05</span>
           <h2 className={styles.sectionTitle}>git log --author=kenneth</h2>
           <span className={styles.sectionMeta}>// chronicle</span>
         </header>
@@ -385,7 +413,7 @@ export default function Home() {
 
       <section id="decisions" className={`${styles.section} ${styles.reveal}`}>
         <header className={styles.sectionHeader}>
-          <span className={styles.sectionNo}>§6</span>
+          <span className={styles.sectionNo}>06</span>
           <h2 className={styles.sectionTitle}>decisions/</h2>
           <span className={styles.sectionMeta}>// architecture decision records</span>
         </header>
@@ -423,9 +451,29 @@ export default function Home() {
         </div>
       </section>
 
+      <section id="education" className={`${styles.section} ${styles.reveal}`}>
+        <header className={styles.sectionHeader}>
+          <span className={styles.sectionNo}>07</span>
+          <h2 className={styles.sectionTitle}>credentials/</h2>
+          <span className={styles.sectionMeta}>// education</span>
+        </header>
+        <div className={styles.eduList}>
+          {education.map((e, i) => (
+            <div key={i} className={styles.eduCard}>
+              <div className={styles.eduHead}>
+                <GraduationCap size={20} className={styles.eduIcon} />
+                <span className={styles.eduYears}>{e.years}</span>
+              </div>
+              <h3 className={styles.eduDegree}>{e.degree}</h3>
+              <div className={styles.eduSchool}>{e.school}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
       <section id="hobbies" className={`${styles.section} ${styles.reveal}`}>
         <header className={styles.sectionHeader}>
-          <span className={styles.sectionNo}>§7</span>
+          <span className={styles.sectionNo}>08</span>
           <h2 className={styles.sectionTitle}>ps aux — background processes</h2>
           <span className={styles.sectionMeta}>// what runs when i&apos;m not shipping</span>
         </header>
@@ -457,7 +505,7 @@ export default function Home() {
 
       <section id="contact" className={`${styles.section} ${styles.reveal}`}>
         <header className={styles.sectionHeader}>
-          <span className={styles.sectionNo}>§8</span>
+          <span className={styles.sectionNo}>09</span>
           <h2 className={styles.sectionTitle}>contact.http</h2>
           <span className={styles.sectionMeta}>// send me a request</span>
         </header>
@@ -489,13 +537,13 @@ export default function Home() {
           <div className={styles.httpBlock}>
             <div className={styles.httpComment}>### Professional</div>
             <a
-              href="https://linkedin.com/in/kenneth-ajero-2a696899"
+              href="https://linkedin.com/in/kenneth-ajero"
               target="_blank"
               rel="noopener noreferrer"
               className={styles.httpLine}
             >
               <span className={styles.httpVerb}>GET</span>
-              <span className={styles.httpUrl}>linkedin.com/in/kenneth-ajero-2a696899</span>
+              <span className={styles.httpUrl}>linkedin.com/in/kenneth-ajero</span>
               <span className={styles.httpCode}>200 OK</span>
             </a>
             <a
@@ -525,7 +573,7 @@ export default function Home() {
           <span className={styles.prompt}>$</span> uname -a
         </div>
         <div className={styles.unameOut}>
-          kenneth-ajero 9.2.0 #build 2026.04 x86_64 MAKATI-1 · set in JetBrains Mono, IBM Plex Sans
+          kenneth-ajero 11.1.0 #build 2026.12 x86_64 MAKATI-1 · set in JetBrains Mono, IBM Plex Sans
           &amp; Major Mono Display · © 2026
         </div>
       </footer>

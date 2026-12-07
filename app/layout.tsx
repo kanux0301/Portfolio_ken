@@ -23,16 +23,24 @@ const display = Major_Mono_Display({
 });
 
 export const metadata: Metadata = {
-  title: 'kenneth-ajero v9.2.0 — Software Engineer',
+  title: 'Kenneth Ajero — Backend Engineer · C# / .NET · Azure · Microservices',
   description:
-    'Live documentation for Kenneth Ajero — nine years of .NET, IoT, and cloud microservices. Running in production since 2015.',
+    'Backend-focused software engineer with 10+ years building business-critical systems in C# / .NET. APIs, microservices, Azure, Kubernetes, Next.js. Open to remote roles.',
   keywords:
-    'Kenneth Ajero, .NET Developer, C#, ASP.NET Core, Azure, Microservices, IoT, Software Engineer, Philippines',
+    'Kenneth Ajero, Backend Engineer, .NET Developer, C#, ASP.NET Core, Azure, Microservices, Kubernetes, Next.js, React, TypeScript, IoT, Software Engineer, Philippines, Remote',
   authors: [{ name: 'Kenneth Ajero' }],
+  robots: { index: true, follow: true },
   openGraph: {
-    title: 'kenneth-ajero v9.2.0',
-    description: 'A software engineer, documented as a system.',
+    title: 'Kenneth Ajero — Backend Engineer',
+    description: 'Backend-focused software engineer. 10+ years of .NET, cloud microservices, and full-stack delivery. Open to remote roles.',
     type: 'website',
+    locale: 'en_US',
+    siteName: 'Kenneth Ajero Portfolio',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Kenneth Ajero — Backend Engineer',
+    description: 'Backend-focused software engineer. 10+ years of .NET, cloud microservices, and full-stack delivery.',
   },
 };
 

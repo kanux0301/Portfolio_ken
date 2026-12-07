@@ -17,6 +17,8 @@ import {
   processes,
   adrs,
   shortHash,
+  education,
+  availability,
   Service,
   Adr,
 } from '../data';
@@ -29,13 +31,13 @@ type Props = {
 };
 
 const BOOT_LINES = [
-  'initializing kenneth-ajero v9.2.0',
-  'mounting /services ... 6 healthy',
+  'initializing kenneth-ajero v11.1.0',
+  'mounting /services ... 9 healthy',
   'resolving skills.lock ... done',
   'ready. type `help` or scroll for the full documentation.',
 ];
 
-const QUICK_CMDS = ['help', 'whoami', 'ls', 'cat README.md', 'contact'];
+const QUICK_CMDS = ['help', 'whoami', 'ls', 'cat README.md', 'status', 'contact'];
 
 const FILES = [
   'README.md',
@@ -44,11 +46,13 @@ const FILES = [
   'contact.http',
   'services/',
   'decisions/',
+  'credentials/',
 ];
 
 const COMMAND_NAMES = [
   'help', 'whoami', 'ls', 'cat', 'git', 'ps', 'uname',
-  'uptime', 'date', 'contact', 'theme', 'clear',
+  'uptime', 'date', 'contact', 'theme', 'clear', 'status',
+  'hire',
 ];
 
 export default function Terminal({ uptime, toggleTheme }: Props) {
@@ -131,6 +135,17 @@ export default function Terminal({ uptime, toggleTheme }: Props) {
         </div>
       );
     }
+    if (path === 'credentials') {
+      return (
+        <div>
+          {education.map((e, i) => (
+            <div key={i}>
+              <span className={styles.termAccent}>{e.years}</span>  {e.degree} — {e.school}
+            </div>
+          ))}
+        </div>
+      );
+    }
     return <div className={styles.termUnknown}>ls: {arg}: No such directory</div>;
   };
 
@@ -163,7 +178,12 @@ export default function Terminal({ uptime, toggleTheme }: Props) {
       case 'help':
         return <Help />;
       case 'whoami':
-        return <div>Kenneth Ajero — .NET / IoT / cloud engineer. Makati, PH.</div>;
+        return (
+          <div>
+            Kenneth Ajero — Backend Engineer · C# / .NET · Azure · Next.js<br />
+            <span className={styles.termDim}>10+ yrs · Remote · Makati, PH (UTC+8) · AEST/SGT hours · 4–5h CET overlap</span>
+          </div>
+        );
       case 'ls':
         return lsHandler(sub);
       case 'cat':
@@ -173,13 +193,17 @@ export default function Terminal({ uptime, toggleTheme }: Props) {
       case 'ps':
         return args[0] === 'aux' ? <PsAuxOut /> : unknown(trimmed);
       case 'uname':
-        return <div>kenneth-ajero 9.2.0 #build 2026.04 x86_64 MAKATI-1</div>;
+        return <div>kenneth-ajero 11.1.0 #build 2026.12 x86_64 MAKATI-1</div>;
       case 'uptime':
         return <div>{uptime}</div>;
       case 'date':
         return <div>{new Date().toISOString()}</div>;
       case 'contact':
         return <ContactOut />;
+      case 'status':
+        return <StatusOut />;
+      case 'hire':
+        return <HireOut />;
       case 'theme': {
         const current = document.documentElement.getAttribute('data-theme') ?? 'dark';
         const next = current === 'dark' ? 'light' : 'dark';
@@ -320,6 +344,7 @@ function Help() {
   const items: [string, string][] = [
     ['help', 'list available commands'],
     ['whoami', 'short bio'],
+    ['status', 'availability & timezone'],
     ['ls [path]', 'list entries'],
     ['cat [file]', 'read a file — README.md, services/svc_01, ...'],
     ['git log', 'work history'],
@@ -328,6 +353,7 @@ function Help() {
     ['uptime', 'years in production'],
     ['date', 'current time'],
     ['contact', 'ways to reach me'],
+    ['hire', 'why you should hire me'],
     ['theme', 'toggle dark / light'],
     ['clear', 'clear the terminal'],
   ];
@@ -344,18 +370,52 @@ function Help() {
   );
 }
 
+function StatusOut() {
+  return (
+    <div>
+      <div><span className={styles.termFaint}>status    </span><span className={styles.termAccent}>{availability.status}</span></div>
+      <div><span className={styles.termFaint}>mode      </span>{availability.preference}</div>
+      <div><span className={styles.termFaint}>timezone  </span>{availability.timezone}</div>
+      <div><span className={styles.termFaint}>hours     </span>{availability.hours}</div>
+      <div><span className={styles.termFaint}>overlap   </span>{availability.overlap}</div>
+    </div>
+  );
+}
+
+function HireOut() {
+  return (
+    <div className={styles.termReadme}>
+      <div className={styles.termAccent}>## why hire kenneth?</div>
+      <p>
+        <span className={styles.termAccent}>→</span> 10+ years shipping backend systems that handle real money, real devices, and real compliance
+      </p>
+      <p>
+        <span className={styles.termAccent}>→</span> Full-stack capable: .NET backend + Next.js/React frontend, delivered end to end
+      </p>
+      <p>
+        <span className={styles.termAccent}>→</span> Proven remote worker: 3 years at Grundfos collaborating with international teams across timezones
+      </p>
+      <p>
+        <span className={styles.termAccent}>→</span> AEST/SGT hours with 4–5h CET overlap — fits APAC, Oceania, and European teams
+      </p>
+      <p className={styles.termDim}>
+        type `contact` to reach out, or `cat README.md` for the full story.
+      </p>
+    </div>
+  );
+}
+
 function CatReadme() {
   return (
     <div className={styles.termReadme}>
       <div className={styles.termAccent}># Kenneth Ajero</div>
       <p>
-        A .NET-focused engineer who has built systems across banking, data analytics, automotive
-        tech, and IoT. I specialize in cloud-native architecture, microservices, and scalable
-        enterprise platforms.
+        Backend-focused software engineer with 10+ years building business-critical systems
+        in C# / .NET for banking, financial data, healthcare staffing, automotive, and IoT.
       </p>
       <p>
-        I love solving problems, modernizing applications, and creating solutions that deliver
-        meaningful impact. Always learning. Always building.
+        I design APIs and microservices, run them on Azure and Kubernetes, and build the
+        web front ends in Next.js, React, and TypeScript. Always learning. Always building.
       </p>
     </div>
   );
@@ -366,7 +426,7 @@ function CatPackage() {
     <pre className={styles.termPre}>
 {`{
   "name": "kenneth-ajero",
-  "version": "9.2.0",
+  "version": "11.1.0",
   "dependencies": {
 ${stack.map(([k, v]) => `    "${k}": "${v}"`).join(',\n')}
   }
@@ -378,7 +438,7 @@ ${stack.map(([k, v]) => `    "${k}": "${v}"`).join(',\n')}
 function CatSkills() {
   return (
     <div>
-      <div className={styles.termAccent}>kenneth-ajero@9.2.0</div>
+      <div className={styles.termAccent}>kenneth-ajero@11.1.0</div>
       {skills.map((s, i) => {
         const last = i === skills.length - 1;
         const statusClass =
@@ -478,7 +538,7 @@ function ContactOut() {
   return (
     <div className={styles.termContact}>
       <div><span className={styles.termFaint}>email    </span><a className={styles.termLink} href="mailto:ajerokenn@gmail.com">ajerokenn@gmail.com</a></div>
-      <div><span className={styles.termFaint}>linkedin </span><a className={styles.termLink} href="https://linkedin.com/in/kenneth-ajero-2a696899" target="_blank" rel="noopener noreferrer">linkedin.com/in/kenneth-ajero-2a696899</a></div>
+      <div><span className={styles.termFaint}>linkedin </span><a className={styles.termLink} href="https://linkedin.com/in/kenneth-ajero" target="_blank" rel="noopener noreferrer">linkedin.com/in/kenneth-ajero</a></div>
       <div><span className={styles.termFaint}>github   </span><a className={styles.termLink} href="https://github.com/kanux0301" target="_blank" rel="noopener noreferrer">github.com/kanux0301</a></div>
       <div><span className={styles.termFaint}>resume   </span><a className={styles.termLink} href="/resume.pdf" download>/resume.pdf</a></div>
       <div><span className={styles.termFaint}>location </span>Makati, Philippines (UTC+8)</div>
